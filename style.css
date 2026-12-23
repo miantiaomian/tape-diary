@@ -268,3 +268,13 @@ body:not(.detail).loaded #compact{display:flex;max-width:calc(100% - 32px);width
 .shortRoll .photo:only-child{max-width:88cqw;object-fit:contain}
 @media(max-width:500px){#photoTray img{width:72px;height:72px}#editor #noteInput{height:clamp(95px,22dvh,180px)}}
 
+
+#editor .owner #saveNote{background:transparent;color:#28231a;font-weight:500;padding:9px 0}
+#editor #publish{font-size:14px;color:white;background:#24211c;font-weight:600;padding:10px 18px;border-radius:24px}
+#editor #publish:hover{background:#463c30;color:#fff}
+#publication{text-align:center;color:#f5d096;margin-bottom:12px;font-size:13px}
+#myDrafts{display:flex;flex-direction:column;align-items:flex-start;padding:10px 1%;gap:6px;font-size:13px}
+#myDrafts:empty{display:none}
+#myDrafts a,#writerMark{color:#f5d096}
+#myDrafts a:hover{text-decoration:underline}
+@media(max-width:470px){.owner .noteActions{column-gap:12px}.owner #revertNote{order:-1;width:100%;text-align:left}#editor #publish{padding:10px 12px}}

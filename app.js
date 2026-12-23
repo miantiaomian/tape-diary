@@ -96,6 +96,7 @@ function closeNote(){
 }
 by('editNote').onclick=()=>{
  editIndex=index
+ preparePublish()
  openPhotos()
  by('noteAlbum').textContent=current().artist+' · 《'+current().title+'》'
  initialText=loadNote(index)
@@ -141,9 +142,10 @@ by('noteForm').onsubmit=async e=>{
  if(session===editSession)editor.close()
  if(index===i){
   paintNote()
+  listDrafts()
   if(changed)showPhotos(i)
   by('readNote').hidden=false
-  by('readNote').textContent='已保存 ✓'
+  by('readNote').textContent='草稿已保存 ✓'
   clearTimeout(paintNote.timer)
   paintNote.timer=setTimeout(()=>{by('readNote').textContent='手记 ↓';by('readNote').hidden=by('story').hidden},1600)
  }
@@ -277,6 +279,7 @@ function shell(i,pre){
 }
 
 function render(){
+ by('publication').hidden=true
  const r=current()
  by('mechanism').innerHTML=shell(index,'main')
  by('cassette').style.setProperty('--stock',molds[index][2])
@@ -533,6 +536,7 @@ const initial=/^#album-(\d+)$/.exec(location.hash)
 if(initial&&records[+initial[1]-1])index=+initial[1]-1
 render()
 route()
+readPublic()
 
 function mountGallery(photos){
 const gallery=by('gallery'),strip=by('strip')

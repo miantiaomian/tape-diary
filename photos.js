@@ -90,6 +90,7 @@ function photoBusy(busy){
  processing=busy
  by('addPhoto').disabled=busy
  by('saveNote').disabled=busy
+ by('publish').disabled=busy
 }
 async function openPhotos(){
  const session=++editSession
