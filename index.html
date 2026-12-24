@@ -160,7 +160,7 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 .sources{clear:both;color:#b7b4ad;font-size:12px;border-top:1px solid #ebd6b138;gap:5px 10px;flex-wrap:wrap}
 #music .sources{margin-top:10px}
 .sources>*{padding:8px 0}
-.sources a:hover,.sources button:hover,#tracks button:hover{color:white}
+.sources a:hover,.sources button:hover,#tracks :is(a,button):hover{color:white}
 #playlist{background:#151515;color:#efede6;border:1px solid #393835;width:min(94vw,450px);max-height:86dvh;padding:22px;overflow:auto}
 #playlist::backdrop{background:#000b}
 #playlist .dialogTop{display:flex;justify-content:space-between;gap:20px}
@@ -168,10 +168,10 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 #playlist p{font-size:13px;color:#aaa;margin:6px 0 12px}
 #closeList{font-size:24px;width:32px;height:32px}
 #tracks{list-style:none;margin:6px 0 12px;padding:0;max-height:45dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
-#tracks button{display:flex;align-items:center;width:100%;gap:15px;padding:12px 8px;border-top:1px solid #2b2b2a;text-align:left;overflow-wrap:anywhere;font-size:15px}
-#tracks button span{color:#969694;font:12px var(--mono)}
-#tracks button[aria-current],#tracks button[aria-current] span{color:#ffcd8e}
-#tracks button:focus-visible{outline-offset:-2px}
+#tracks :is(a,button){display:flex;align-items:center;width:100%;gap:15px;padding:12px 8px;border-top:1px solid #2b2b2a;text-align:left;overflow-wrap:anywhere;font-size:15px}
+#tracks :is(a,button) span{color:#969694;font:12px var(--mono)}
+#tracks :is(a,button)[aria-current],#tracks :is(a,button)[aria-current] span{color:#ffcd8e}
+#tracks :is(a,button):focus-visible{outline-offset:-2px}
 @media(max-width:679px){
  #music{width:min(88vw,360px);padding-bottom:70px}
  #foley{bottom:6px;left:4px}
@@ -182,6 +182,21 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
  #music .transport button{width:31px}
  #trackNumber,#music .counter{font-size:11px}
 }
+
+#music.online :is(.counter,#seek,.underside,.sources){display:none}
+#music.online .maglabel{display:flex;justify-content:center;margin:0 0 10px}
+#music.online .transport{float:none;display:grid;grid-template-columns:40px 1fr 40px;gap:2px 6px;max-width:300px;margin:auto}
+#music.online #showList{grid-column:1/-1;grid-row:2;justify-self:center;width:auto;display:flex;gap:6px;color:#b7b4ad;font-size:12px}
+#music.online #showList .ico{width:15px;height:15px}
+#music.online #showList::after{content:"曲目列表"}
+#music.online #showList:hover{color:white}
+#music.online #prevSong,#music.online #nextSong{justify-self:center}
+#songPage{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border-radius:24px;background:#fff0ce;color:#261d19;font-weight:600;white-space:nowrap}
+#music #songPage .ico{width:16px;height:16px}
+#songPage:hover{background:#fff9ed}
+#tracks a:after{content:"↗";font-size:13px;margin-left:auto;opacity:.65}
+@media(max-width:355px){#songPage{padding:0 4px;font-size:12px}}
+
 </style>
 <body class="wall"><svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <pattern id="age" patternUnits="userSpaceOnUse" width="160" height="160"><image id="paperGrain" width="160" height="160" opacity=".27"/></pattern>
@@ -219,7 +234,7 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
      <div class="transport">
        <button id="showList" aria-label="曲目列表" title="曲目列表"><svg class="ico"><use href="#iList"/></svg></button>
        <button id="prevSong" aria-label="上一首" title="上一首"><svg class="ico rev"><use href="#iNext"/></svg></button>
-       <button id="playSong" class="toggle" aria-label="播放"><svg class="ico"><use href="#iPlay"/></svg></button>
+       <a id="songPage" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="ico"><use href="#iPlay"/></svg><span></span> ↗</a><button id="playSong" class="toggle" aria-label="播放"><svg class="ico"><use href="#iPlay"/></svg></button>
        <button id="nextSong" aria-label="下一首" title="下一首"><svg class="ico"><use href="#iNext"/></svg></button>
        </div><div class="underside"><span id="playstate" role="status"></span><label class="volume" title="音量"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><input id="volume" type="range" min="0" max="100" value="72" aria-label="音量"></label></div>
    <div class="sources"><a id="listen" target="_blank" rel="noopener noreferrer"><span></span> ↗</a><button id="addMusic">导入本机歌曲</button></div>
@@ -234,4 +249,4 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
  <div class="sources"><a id="toMusic" target="_blank" rel="noopener noreferrer"></a><button class="localAudio">导入完整歌曲</button><button id="reset" hidden>移除本地副本</button></div>
 </dialog>
 
-<script src="diary-v9.js"></script></body></html>
+<script src="diary-v10.js"></script></body></html>
