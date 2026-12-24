@@ -135,32 +135,53 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 #foley svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 #foley[aria-pressed=true] .silent,#foley[aria-pressed=false] .waves{display:none}
 #foley:hover,#music button:hover{color:white}
-#music,#queue{display:flex;justify-content:center;align-items:center}
-#music{position:absolute;transform:translateX(-50%);color:#c5c1b9;font:13px/1.5 system-ui;padding-bottom:14px}
-#music button{display:grid;place-items:center;min-width:31px;min-height:36px;font:inherit;white-space:nowrap}
-#music svg{width:14px;height:14px;fill:currentColor}
-#trackName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:clamp(110px,12vw,205px);margin-left:6px}
-#queue:not([hidden])+#addMusic{font-size:17px}
-.returning #music,.returning #foley,#appear.on.compact~#music{visibility:hidden}
+#music{position:absolute;transform:translateX(-50%);width:min(385px,40vw);color:#fff0da;font:13px/1.5 system-ui;padding:6px 0 26px}
+.returning #music,.returning #foley,#appear.on.compact~#music,#switcher[hidden]~#music{visibility:hidden}
+#music .maglabel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 9px;align-items:center}
+#nowTitle{display:flex;align-items:center;gap:12px;text-align:left;min-width:0}
+#trackName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+#trackNumber,#music .counter{white-space:nowrap;color:#d8c8b4;font:12px var(--mono)}
+#music input{margin:0;cursor:pointer;accent-color:#ffdfac}
+#seek{grid-column:1/-1;width:100%;height:22px;appearance:none;background:linear-gradient(to right,#f6c479 var(--pos),#cabaa982 var(--pos)) left center/100% 3px no-repeat}
+#seek::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:#ffdfac}
+#seek::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:#ffdfac}
+#music :disabled{cursor:default;opacity:.42}
+#music .transport,#music .underside,#music .volume,.sources{display:flex;align-items:center;justify-content:space-between}
+#music .transport{gap:6px;float:left}
+#music .transport button{display:grid;place-items:center;width:34px;height:40px}
+#music .ico{width:20px;height:20px}
+#music .rev{transform:rotate(180deg)}
+#music #playSong{background:#fff0ce;color:#261d19;width:40px;height:40px;border-radius:50%}
+#music #playSong:hover{background:#fffaf1}
+#music .underside{color:#b7b4ad;flex-direction:column;align-items:end;font-size:12px;height:40px}
+#music .volume{gap:6px}
+#volume{height:18px;width:86px}
+#music .volume svg{width:16px;height:16px}
+.sources{clear:both;color:#b7b4ad;font-size:12px;border-top:1px solid #ebd6b138;gap:5px 10px;flex-wrap:wrap}
+#music .sources{margin-top:10px}
+.sources>*{padding:8px 0}
+.sources a:hover,.sources button:hover,#tracks button:hover{color:white}
+#playlist{background:#151515;color:#efede6;border:1px solid #393835;width:min(94vw,450px);max-height:86dvh;padding:22px;overflow:auto}
+#playlist::backdrop{background:#000b}
+#playlist .dialogTop{display:flex;justify-content:space-between;gap:20px}
+#playlist h2{font-size:18px;margin:0;overflow-wrap:anywhere}
+#playlist p{font-size:13px;color:#aaa;margin:6px 0 12px}
+#closeList{font-size:24px;width:32px;height:32px}
+#tracks{list-style:none;margin:6px 0 12px;padding:0;max-height:45dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#tracks button{display:flex;align-items:center;width:100%;gap:15px;padding:12px 8px;border-top:1px solid #2b2b2a;text-align:left;overflow-wrap:anywhere;font-size:15px}
+#tracks button span{color:#969694;font:12px var(--mono)}
+#tracks button[aria-current],#tracks button[aria-current] span{color:#ffcd8e}
+#tracks button:focus-visible{outline-offset:-2px}
 @media(max-width:679px){
- #music{padding-bottom:62px}#trackName{max-width:40vw}
+ #music{width:min(88vw,360px);padding-bottom:70px}
  #foley{bottom:6px;left:4px}
  #appear.on.compact~#music{visibility:visible}
 }
-@media(max-height:690px) and (min-width:680px){#music{padding-bottom:30px}}
-
-
-#switcher[hidden]~#music{visibility:hidden}
-#music{width:max-content;display:grid;grid-template-columns:auto auto;gap:0 16px}
-#listen{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;white-space:nowrap;color:#f4f0e8}
-#listen svg{width:12px;height:12px}
-#listen:hover,#listen:focus-visible{color:#ff8069}
-#music #addMusic{color:#aaa69f;font-size:12px}
-#music #addMusic:hover{color:white}
-#music:has(#queue:not([hidden])){column-gap:2px}
-#music:has(#queue:not([hidden])) #listen{grid-column:1/-1;justify-self:center}
-#music #queue:not([hidden])+#addMusic{font-size:17px}
-@media(max-width:360px),(min-width:680px) and (max-width:770px){#music{column-gap:8px}#listen{font-size:12px}}
+@media(max-width:330px),(min-width:680px) and (max-width:740px){
+ #music .transport{gap:1px}
+ #music .transport button{width:31px}
+ #trackNumber,#music .counter{font-size:11px}
+}
 </style>
 <body class="wall"><svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <pattern id="age" patternUnits="userSpaceOnUse" width="160" height="160"><image id="paperGrain" width="160" height="160" opacity=".27"/></pattern>
@@ -189,15 +210,28 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 </article></div>
 <div id="pins" hidden></div><aside id="appear" aria-live="polite" aria-hidden="true"></aside>
 <div id="switcher" hidden><button id="prev" aria-label="上一盒">←</button><span id="count"></span><button id="next" aria-label="下一盒">→</button></div>
-<div id="music" hidden>
-<a id="listen" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 2L16 9 4 16Z"/></svg><span></span><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 14L14 4M4 4H14V14" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
-<audio id="localSong" preload="none"></audio>
-<div id="queue" hidden><button id="prevSong" aria-label="上一首"><svg viewBox="0 0 18 18"><path d="M3 3h2v12H3zM15 3L5 9l10 6Z"/></svg></button><button id="playSong" aria-label="播放"></button><button id="nextSong" aria-label="下一首"><svg viewBox="0 0 18 18"><path d="M13 3h2v12h-2zM3 3l10 6-10 6Z"/></svg></button><span id="trackName"></span></div>
-<button id="addMusic">＋ 添加本机歌曲</button><input id="chooseMusic" hidden type="file" multiple accept="audio/*,.flac,.m4a,.mp3,.wav,.ogg,.aac">
-</div>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="iPlay" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.8Q6 2 7.6 3L21 11Q22.5 12 21 13L7.6 21Q6 22 6 20Z"/></symbol><symbol id="iPause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h5v18H5zm9 0h5v18h-5z"/></symbol><symbol id="iNext" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4l13 8L4 20zm13 0h3v16h-3z"/></symbol><symbol id="iList" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></symbol></svg><section id="music" hidden aria-label="收听专辑"><span class="maglabel">
+       <button id="nowTitle" aria-label="查看曲目"><span id="trackNumber"></span><b id="trackName"></b></button>
+       <span class="counter"><time id="elapsed">0:00</time> / <time id="duration">–:––</time></span>
+       <input type="range" id="seek" min="0" max="1000" value="0" aria-label="播放进度">
+      </span>
+
+     <div class="transport">
+       <button id="showList" aria-label="曲目列表" title="曲目列表"><svg class="ico"><use href="#iList"/></svg></button>
+       <button id="prevSong" aria-label="上一首" title="上一首"><svg class="ico rev"><use href="#iNext"/></svg></button>
+       <button id="playSong" class="toggle" aria-label="播放"><svg class="ico"><use href="#iPlay"/></svg></button>
+       <button id="nextSong" aria-label="下一首" title="下一首"><svg class="ico"><use href="#iNext"/></svg></button>
+       </div><div class="underside"><span id="playstate" role="status"></span><label class="volume" title="音量"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><input id="volume" type="range" min="0" max="100" value="72" aria-label="音量"></label></div>
+   <div class="sources"><a id="listen" target="_blank" rel="noopener noreferrer"><span></span> ↗</a><button id="addMusic">导入本机歌曲</button></div>
+ <audio id="localSong" preload="none"></audio><input type="file" id="chooseMusic" hidden multiple accept="audio/*,.flac,.m4a,.mp3,.wav,.ogg,.aac"></section>
 <p id="loading">正在打开磁带…</p>
 </main>
 <p id="notice" role="status" hidden></p>
 <button id="foley" aria-label="磁带音效" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path class="silent" d="M16 9l6 6m0-6-6 6"/></svg></button>
+<dialog id="playlist" aria-labelledby="albumName">
+ <div class="dialogTop"><div><h2 id="albumName"></h2><p id="sourceName"></p></div><button id="closeList" aria-label="关闭">×</button></div>
+ <ol id="tracks"></ol><p class="importHelp">导入自己拥有的音频后，按原时长连续播放。文件仅保存在此浏览器。</p>
+ <div class="sources"><a id="toMusic" target="_blank" rel="noopener noreferrer"></a><button class="localAudio">导入完整歌曲</button><button id="reset" hidden>移除本地副本</button></div>
+</dialog>
 
-<script src="diary-v8.js"></script></body></html>
+<script src="diary-v9.js"></script></body></html>
