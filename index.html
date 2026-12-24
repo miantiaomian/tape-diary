@@ -130,6 +130,25 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 .wall.returning #stage{overflow:hidden;scrollbar-gutter:stable both-edges}
 #stage{overflow-anchor:none}
 @media(min-width:761px){#library{width:min(54svh,565px,57.6vw)}}.wall.returning #stage canvas{transform-origin:50% 50dvh}
+
+#foley{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:14px;display:grid;place-items:center;color:#b6b4af;width:40px;height:40px;z-index:33}
+#foley svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#foley[aria-pressed=true] .silent,#foley[aria-pressed=false] .waves{display:none}
+#foley:hover,#music button:hover{color:white}
+#music,#queue{display:flex;justify-content:center;align-items:center}
+#music{position:absolute;transform:translateX(-50%);color:#c5c1b9;font:13px/1.5 system-ui;padding-bottom:14px}
+#music button{display:grid;place-items:center;min-width:31px;min-height:36px;font:inherit;white-space:nowrap}
+#music svg{width:14px;height:14px;fill:currentColor}
+#trackName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:clamp(110px,12vw,205px);margin-left:6px}
+#queue:not([hidden])+#addMusic{font-size:17px}
+.returning #music,.returning #foley,#appear.on.compact~#music{visibility:hidden}
+@media(max-width:679px){
+ #music{padding-bottom:62px}#trackName{max-width:40vw}
+ #foley{bottom:6px;left:4px}
+ #appear.on.compact~#music{visibility:visible}
+}
+@media(max-height:690px) and (min-width:680px){#music{padding-bottom:30px}}
+
 </style>
 <body class="wall"><svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <pattern id="age" patternUnits="userSpaceOnUse" width="160" height="160"><image id="paperGrain" width="160" height="160" opacity=".27"/></pattern>
@@ -158,8 +177,14 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 </article></div>
 <div id="pins" hidden></div><aside id="appear" aria-live="polite" aria-hidden="true"></aside>
 <div id="switcher" hidden><button id="prev" aria-label="上一盒">←</button><span id="count"></span><button id="next" aria-label="下一盒">→</button></div>
+<div id="music" hidden>
+<audio id="localSong" preload="none"></audio>
+<div id="queue" hidden><button id="prevSong" aria-label="上一首"><svg viewBox="0 0 18 18"><path d="M3 3h2v12H3zM15 3L5 9l10 6Z"/></svg></button><button id="playSong" aria-label="播放"></button><button id="nextSong" aria-label="下一首"><svg viewBox="0 0 18 18"><path d="M13 3h2v12h-2zM3 3l10 6-10 6Z"/></svg></button><span id="trackName"></span></div>
+<button id="addMusic">＋ 添加本机歌曲</button><input id="chooseMusic" hidden type="file" multiple accept="audio/*,.flac,.m4a,.mp3,.wav,.ogg,.aac">
+</div>
 <p id="loading">正在打开磁带…</p>
 </main>
 <p id="notice" role="status" hidden></p>
+<button id="foley" aria-label="磁带音效" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path class="silent" d="M16 9l6 6m0-6-6 6"/></svg></button>
 
-<script src="diary-v6.js"></script></body></html>
+<script src="diary-v7.js"></script></body></html>
