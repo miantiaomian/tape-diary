@@ -199,6 +199,18 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 #tracks a:hover{background:#ffffff0a}
 #tracks{max-height:min(45dvh,380px)}
 #tracks :is(a,button){min-height:47.5px}
+
+/* 取放时叠放磁带架和透明的三维画布，保留原来的滚动位置。 */
+body.transfer{overflow:hidden}
+.transfer #stage{position:fixed;inset:0;z-index:30;display:block;overflow:hidden;scrollbar-gutter:stable both-edges;touch-action:none}
+.transfer #stage canvas{display:block;touch-action:none}
+.transfer #desk{pointer-events:none}
+.transfer #stack .tape[aria-current]{z-index:32!important;filter:none;transition:none}
+.transfer #stack .picked{opacity:0}
+.transfer #edit,.transfer #loading{display:none!important}
+#loading{opacity:0;animation:waitForModel .2s linear .7s forwards}
+@keyframes waitForModel{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#loading{animation:none;opacity:1}}
 </style>
 <body class="wall"><svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <pattern id="age" patternUnits="userSpaceOnUse" width="160" height="160"><image id="paperGrain" width="160" height="160" opacity=".27"/></pattern>
@@ -260,4 +272,4 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
  <div class="sources"><button id="toggleList"></button><button id="addMusic">添加本机歌曲</button><button id="reset" hidden>移除本地副本</button></div>
 </dialog>
 
-<script src="diary-v12.js"></script></body></html>
+<script src="diary-v13.js"></script></body></html>
