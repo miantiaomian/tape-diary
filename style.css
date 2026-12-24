@@ -23,21 +23,6 @@ img{display:block;user-select:none}
 .home{font-size:14px;gap:4px;color:#c7c7c7}.home .ico{width:17px;height:17px}
 .left{width:calc(var(--stage)*.72);flex-shrink:0}
 #library{position:relative;align-self:flex-start}
-#stack{position:relative;isolation:isolate;width:100%;padding-top:2.4%}
-.tape{display:block;width:100%;aspect-ratio:10.31;position:relative;outline-offset:1px;transition:transform .33s cubic-bezier(.24,.88,.24,1),filter .35s;transform-origin:center;cursor:pointer}
-.tape:before{content:"";position:absolute;inset:0 -9% 0 -10%}
-.tape svg{position:absolute;width:136%;left:-18%;top:-49.85%;height:199.7%;pointer-events:none;overflow:visible}
-.tape:focus-visible{outline-offset:0}
-.tape .picked{position:absolute;top:38%;left:var(--arrow);width:17px;height:12px;background:var(--red);clip-path:polygon(0% 42%,56% 42%,56% 0,100% 50%,56% 100%,56% 58%,0 58%);opacity:0;transition:opacity .18s}
-.tape[aria-current] .picked{opacity:1}
-.tape[aria-current]{transform:translateX(4%)}
-@media(hover:hover){.tape:hover,#stack:has(.tape:hover) .tape[aria-current]:hover{transform:translate(7%,0) scale(1.025);filter:brightness(1.13) drop-shadow(-2px 5px 3px #0007)}
-#stack:has(.tape:hover) .tape:not(:hover){transform:none;filter:brightness(.84)}
-.tape:hover .picked{opacity:1}#stack:has(.tape:hover) .tape:not(:hover) .picked{opacity:0}}
-.tape:active{filter:brightness(1.2)}
-.tape:hover:before{left:-19%}
-.hint{margin-top:4.6%;font-size:13px;color:#a4a49e;padding:0 1%}
-.hint span:last-child{font:12px var(--mono);letter-spacing:.08em}
 .room{align-items:flex-start}
 #compact{display:none}
 #page{align-self:flex-start;margin-top:-3px;container-type:inline-size}
@@ -82,16 +67,16 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000
  .room{display:flex;flex-direction:column;align-items:center}
  .left{width:100%}
  #library{width:85%;align-self:center}
- .tape{aspect-ratio:auto;height:clamp(33px, min(9.5vw,4.9svh),46px)}
- #stack{margin-block:clamp(0px,calc(15svh - 99px),56px) 0}
- body:not(.detail) .room{margin-inline:calc((var(--width) - 100vw) / 2);overflow:clip;padding-top:12px;margin-top:-12px}
- body:not(.detail) #library{width:calc(var(--width) * .85)}
+
+
+
+
  #studio{max-width:100%}
- #stack:has(.tape:hover) .tape:hover,.tape:hover{transform:translateX(1.6%)}
- .tape:active{filter:brightness(1.28)}
- .tape .picked{width:10px;left:var(--arrow)}
- .tape[aria-current]{transform:translateX(2%)}
- .hint{margin-top:23px;font-size:12px}
+
+
+
+
+
  .right{display:none}
  body.detail #studio{padding-bottom:46px}
  body.detail .top{display:none}
@@ -127,11 +112,6 @@ nav{margin-bottom:4.6%}
 .underside{display:flex;justify-content:space-between;align-items:center;padding:3% 3% 0}
 .sources{margin-top:3%;padding:0 3%}
 #page #readNote{font-size:13px}#page nav .navLeft{gap:22px}#page nav #readNote{color:#a6a6a4}
-.casting{position:fixed;pointer-events:none;z-index:0;overflow:hidden;inset:0}
-.casting .snapshot{position:absolute;overflow:visible}
-.casting svg{pointer-events:none;overflow:visible}
-.snapshot .pickOut{position:absolute;left:0;width:100%}
-.snapshot .pickOut svg{width:136%;height:199.7%;top:-49.85%;left:-18%;position:absolute}
 @media(max-width:760px){
  body.detail .room{display:block}
  body.detail #page{display:block;width:100%}
@@ -247,7 +227,7 @@ body:not(.detail).loaded #compact{display:flex;max-width:calc(100% - 32px);width
 #slip:before{opacity:.185}
 #noteInput:focus{outline:1px dashed #9a8d7655;outline-offset:4px}
 
-/* 编辑器里的照片不会发送到服务器。 */
+/* 照片先在浏览器中预览，作者确认公开后上传。 */
 #editor #noteInput{height:clamp(115px,24dvh,238px);margin:15px 0 12px}
 .photoTools,#addPhoto,#photoTray{display:flex;align-items:center}
 .photoTools{gap:12px;margin:4px 0 12px}
@@ -278,3 +258,109 @@ body:not(.detail).loaded #compact{display:flex;max-width:calc(100% - 32px);width
 #myDrafts a,#writerMark{color:#f5d096}
 #myDrafts a:hover{text-decoration:underline}
 @media(max-width:470px){.owner .noteActions{column-gap:12px}.owner #revertNote{order:-1;width:100%;text-align:left}#editor #publish{padding:10px 12px}}
+
+/* 两页并排的旅行图册。经纬网与地点使用相同的坐标范围。 */
+:root{--base:#f3ecdd;--ink:#231f1a;--acid:#ac3124;--red:#b13428;--rule:#453d32;color-scheme:light}
+body{background:linear-gradient(118deg,#fff7e94d,transparent 68%,#e7d6ba42)}
+body{position:relative}body:before{position:absolute;opacity:.115;mix-blend-mode:multiply}
+#studio,body.detail #studio{width:min(91vw,1280px);padding-top:clamp(20px,4.2vh,44px)}
+.top,body.detail .top{display:flex;justify-content:flex-start;border-bottom:4px double var(--rule);margin-bottom:clamp(18px,3.2vh,35px);padding:0 0 16px;gap:18px}
+.logo{font-family:SimSun,serif;font-weight:900;letter-spacing:.04em;font-size:clamp(23px,2.25vw,34px);text-shadow:.45px 0;gap:14px}
+.logo svg{color:var(--red);transform:rotate(-7deg);width:1.45em}
+.top em{font:italic bold clamp(20px,2vw,32px)/1 Georgia,serif;color:var(--red);letter-spacing:-.045em;transform:rotate(-5deg)}
+.home{margin-left:auto;color:var(--ink);font:600 15px var(--mono)}
+#myDrafts a,#writerMark,#publication{color:var(--red)}
+#library{width:100%;display:grid;grid-template-columns:1.49fr 1fr;gap:4%;container-type:inline-size}
+.chapter,.chapter h2,.atlasFoot{display:flex;align-items:center}
+.chapter,.atlasFoot{justify-content:space-between}
+.chapter{margin:0 0 1.35cqw;line-height:1}
+.chapter h2{gap:9px;font-weight:700;letter-spacing:.12em;font-size:clamp(17px,1.6cqw,22px)}
+.chapter svg,#zoom svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.chapter span,.atlasFoot{font-size:clamp(12px,1.12cqw,15px);color:#665c4e}
+.collection,.places{min-width:0;display:flex;flex-direction:column}
+.atlasBorder{border:1.5px solid var(--rule);padding:.62cqw;position:relative;box-shadow:0 2px 4px #57351121}
+.atlasBorder:before{content:"";position:absolute;inset:2.5px;border:1px solid #67563b;pointer-events:none}
+#atlas{aspect-ratio:1000/880;position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;border:1.5px solid #2a251a;background:#7cb6b8;user-select:none}
+#world,#world>img,#pins,#atlas:after{position:absolute;inset:0;width:100%;height:100%}
+#world>img{pointer-events:none}
+#atlas:after{content:"";background:linear-gradient(90deg,#5e36101a,transparent 4%,transparent 49.5%,#5925171a 50%,#fff2 50.6%,transparent 52%),linear-gradient(0deg,#51281015,transparent 50%,#fff1 50.4%,#643b1918 50.7%,transparent 51.3%),var(--noise);opacity:.23;mix-blend-mode:multiply;pointer-events:none}
+#world{transition:transform .29s ease}
+#atlas.enlarged{touch-action:none;cursor:grab}
+#atlas.panning{cursor:grabbing}
+.panning #world{transition:none}
+.pin{position:absolute;width:3cqw;height:3cqw;transform:translate(-50%,-50%) scale(var(--factor,1));color:#241711}
+.pin:before,.pin b,.pin i,.pin i:after{content:"";position:absolute}
+.pin:before{top:50%;left:50%;height:1.6px;width:var(--length);background:#492417;transform-origin:left center;transform:rotate(var(--angle))}
+.pin b{white-space:nowrap;left:calc(50% + var(--dx));top:calc(50% + var(--dy));color:#2e1b0e;background:#fff2cf;border:1.5px solid #422d1b;box-shadow:.26cqw .32cqw #36221491;transform:translate(-50%,-50%) rotate(-3deg);font:bold clamp(12px,2.65cqw,21px)/1.12 'Microsoft YaHei',sans-serif;letter-spacing:.07em;padding:.24em .35em;transition:background .18s,color .18s}
+.pin:nth-child(even) b{transform:translate(-50%,-50%) rotate(3deg)}
+.pin b:after{content:'';position:absolute;inset:-4px -3px}
+.pin i{height:2.7cqw;width:2.7cqw;left:50%;top:50%;transform:translate(-50%,-50%);border:1.5px solid #561f13;box-shadow:0 0 0 .24cqw #fff1cb,.26cqw .32cqw .15cqw #582910a1;border-radius:50%;background:#bf3720}
+.pin i:after{background:#fff6d9;width:35%;height:35%;border-radius:50%;left:32%;top:32%}
+.pin:hover,.pin:focus-visible{z-index:3;outline:0}
+.pin:hover b,.pin:focus-visible b{color:white;background:var(--red)}
+.pin:hover i,.pin:focus-visible i{box-shadow:0 0 0 .4cqw #fff1cb,0 0 0 1.1cqw #872d1e55}
+.compass{position:absolute;width:11cqw;bottom:4%;right:4%;color:#242e27;pointer-events:none}
+#zoom{position:absolute;display:flex;left:3%;bottom:3.5%;background:#fcf0d7;border:1.4px solid #392b1c;box-shadow:2px 2px #2c261f80}
+#zoom button{display:grid;place-items:center;width:clamp(31px,5cqw,39px);height:clamp(31px,5cqw,39px);font:22px/1 Arial}
+#zoom button+button{border-left:1px solid #635945}
+#zoom svg{width:18px;height:18px}
+#zoom button:disabled{cursor:default;opacity:.38}
+#zoom button:hover:enabled{background:#fff9e9}
+.atlasFoot{margin:1.15cqw 0 0;gap:8px;min-height:1.6em}
+.atlasFoot small{font:clamp(10px,1.03cqw,14px) var(--mono);letter-spacing:.05em;white-space:nowrap}
+#hint{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#stack{height:50.73cqw;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr);gap:.9cqw 1.05cqw;padding:0;align-items:center}
+.drawing,.seal{display:block;width:100%;height:100%;pointer-events:none}
+.seal{color:#a93125;transform:rotate(-13deg) scale(.88);opacity:.91}
+#stack .tape{display:block;height:auto;width:100%;position:relative;aspect-ratio:1.366;transition:transform .22s,filter .2s;filter:drop-shadow(.12cqw .18cqw .02cqw #5629113d)}
+#stack .tape:hover,#stack .tape:focus-visible{transform:translateY(-4px) rotate(-2deg);filter:drop-shadow(2px 5px 1px #56291147)}
+#stack .tape:active{transform:translateY(0)}
+/* 阅读页复用同一张手绘磁带，播放器下方保留出纸效果。 */
+#page{width:min(100%,495px,57svh);min-width:min(100%,420px)}
+#page nav,#page nav #readNote,.underside,.sources,#playstate.error{color:#4a4035}
+.tapeFace{aspect-ratio:1.37;filter:drop-shadow(1px 3px 1px #32180644)}
+#mechanism:after{display:none}
+#slit{filter:drop-shadow(0 2px 2px #2c1e0d39)}
+#slip{background:linear-gradient(91deg,#ebdfc9,#fffaf0 4%,#fffcf5 51%,#f4eee0 51.7%,#fffaf0 54%,#fcf8f0 97%,#f2e9d9)}
+#placeTitle{font:bold 4cqw/1.3 var(--mono);color:var(--red);margin-bottom:4%;letter-spacing:.05em}
+#unwritten{font-size:15px;color:#675a49}
+#linkRow{display:grid;gap:6px;margin-top:12px;font-size:13px}
+#linkedTape{font:14px/1.4 "Microsoft YaHei",sans-serif;color:#30261c;padding:8px 5px;max-width:100%;min-width:0;background:#fffaf0;border:1px solid #9f9483}
+#page .transport{inset:79.6% 9% 4.4%;background:#26231f;box-shadow:none;border:2px solid #1a1711;border-radius:4px;padding:.54cqw;gap:.55cqw}
+#page .transport button{border-radius:2px;background:#f9f1de;color:#1f1c16;box-shadow:none;text-shadow:none}
+#page .transport #power{background:#b53424;color:#fff8ef}
+#page .transport button:hover{background:#e3cda7;filter:none}#page .transport #power:hover{background:#891d17}
+#page .transport #power:after{display:none}
+.maglabel{border:1.5px solid #241b0e;box-shadow:none;border-radius:2px;background:#fff9ed;inset:64% 9% auto;height:15.8%}
+.film:hover{background:none}
+#page.blank :is(.film,.maglabel,.underside,.sources),#page.blank .transport button:not(#editNote){display:none}
+#page.blank .transport{inset-inline:31%;display:flex}
+#page.blank #editNote{width:100%}
+#volume{accent-color:var(--red)}
+#playlist{background:#f4ecdb}
+#sourceName,#tracks button span{color:#675544}
+#tracks button{border-top-color:#cec3b2}
+#compact .toggle{color:#fff8e8}
+@media(min-width:761px){body:not(.detail).loaded #compact{border-top-color:#645746}}
+@media(max-width:760px){
+ :root{padding-bottom:0}
+ #studio,body.detail #studio{width:min(92vw,540px)}
+ .top,body.detail .top{padding-bottom:12px;gap:9px;flex-wrap:wrap}
+ .logo{gap:8px;font-size:clamp(17px,5vw,24px)}
+ .home{font-size:12px}
+ .top em{font-size:clamp(15px,4.4vw,21px)}
+ #writerMark{font-size:12px;order:5;width:100%}
+ #library{display:flex;flex-direction:column;gap:27px}
+ .chapter{margin-bottom:14px}
+ .atlasBorder{padding:5px}
+ .pin b{font-size:3.6cqw}
+ .pin i{border-width:1px;width:3.2cqw;height:3.2cqw}
+ .atlasFoot{margin-top:10px}
+ #stack{height:auto;gap:3.2cqw 2.3cqw}
+ body:not(.detail).loaded #compact{background:#f7efe0;box-shadow:0 -2px 8px #18110c1a}
+ #page{width:100%}
+ .maglabel{inset-inline:6%}
+}
+@media(max-width:455px){.top em{display:none}}
+@media(max-width:360px){.atlasFoot small{font-size:9px}#page nav .navLeft,nav div{gap:7px}#page nav,#count{font-size:12px}.pin b{font-size:3.8cqw}}
+

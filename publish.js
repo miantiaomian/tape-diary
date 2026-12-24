@@ -18,6 +18,7 @@ function applyPublic(i,entry){
  if(!entry||typeof entry.text!=='string'||!Array.isArray(entry.images))return
  records[i].note=entry.text
  records[i].photos=entry.images
+ records[i].album=entry.album||''
  records[i].version=entry.version
 }
 async function readPublic(){
@@ -29,7 +30,7 @@ async function readPublic(){
   records.forEach((r,i)=>applyPublic(i,all[idOf(i)]))
   publicReady=true
   if(!editor.open){
-   paintNote()
+   updateNote()
    showPhotos(index)
   }
  }catch{publicReady=false}
@@ -45,10 +46,10 @@ async function listDrafts(){
  })).catch(()=>[])
  drafts.replaceChildren()
  records.forEach((r,i)=>{
-  if(loadNote(i)===(r.note||'')&&!keys.includes(hashFor(i)))return
+  if(loadNote(i)===(r.note||'')&&!keys.includes(hashFor(i))&&(!r.city||tapeFor(i)===(r.album?+r.album-1:-1)))return
   const link=document.createElement('a')
   link.href=hashFor(i)
-  link.textContent='草稿 · '+r.title
+  link.textContent='草稿 · '+(r.city?r.artist:r.title)
   drafts.append(link)
  })
 }
@@ -70,12 +71,12 @@ function reviewNote(){
   setError('还没读到最新公开版，请保存草稿后刷新。')
   return
  }
- if(!input.value.trim()&&!draft.length){setError('请先写点文字或选择照片。');return}
+ if(!input.value.trim()&&!draft.length&&!selectTape.value&&!(records[editIndex].photos||[]).length){setError('请先写点文字或选择照片。');return}
  const popup=window.open(localReview+'/review','_blank','popup,width=580,height=720')
  if(!popup){setError('请允许本站打开发布确认窗口。');return}
  if(reviewWindow&&!reviewWindow.closed)reviewWindow.close()
  reviewWindow=popup
- const pending=submission={i:editIndex,session:editSession,text:input.value.trim(),photos:draft.map(p=>p.blob),version:dialogVersion}
+ const pending=submission={i:editIndex,session:editSession,text:input.value.trim(),album:selectTape.value,photos:draft.map(p=>p.blob),version:dialogVersion}
  setError('')
  setTimeout(()=>{
   if(submission===pending&&!pending.ready&&editor.open)setError('未连接到发布版。请双击桌面的「磁带手记 · 发布版」，在新打开的页面继续。')
@@ -90,17 +91,18 @@ window.addEventListener('message',async e=>{
    return
   }
   pending.ready=true
-  reviewWindow.postMessage({type:'diary-review',id,text:pending.text,version:pending.version,photos:pending.photos},localReview)
+  reviewWindow.postMessage({type:'diary-review',id,text:pending.text,album:pending.album,version:pending.version,photos:pending.photos},localReview)
   return
  }
  if(e.data?.type!=='diary-published'||!pending.ready||e.data.id!==id)return
  submission=null
  const {i,photos}=pending,entry=e.data.entry
  applyPublic(i,entry)
- const same=editSession===pending.session&&editor.open&&input.value.trim()===pending.text&&draft.length===photos.length&&draft.every((p,k)=>p.blob===photos[k])
+ const same=editSession===pending.session&&editor.open&&input.value.trim()===pending.text&&selectTape.value===pending.album&&draft.length===photos.length&&draft.every((p,k)=>p.blob===photos[k])
  if(same){
   try{
    localStorage.removeItem(noteKey(i))
+   localStorage.removeItem(noteKey(i)+'.album')
    await albumPhotos(i,[])
   }catch{}
   editor.close()
@@ -109,7 +111,7 @@ window.addEventListener('message',async e=>{
   setError('上一版已提交，当前修改还没有发布。')
  }
  if(index===i){
-  paintNote()
+  updateNote()
   showPhotos(i)
   byID('publication').textContent='已提交到 GitHub，正在更新公开页面…'
   byID('publication').hidden=false
