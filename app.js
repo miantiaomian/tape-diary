@@ -190,7 +190,7 @@ window.addEventListener('beforeunload',e=>{if(editor.open&&(input.value!==initia
 
 
 function updateNote(){
- if(tapeFor(index)!==tape){clearAlbum();render()}
+ if(tapeFor(index)!==tape){clearAlbum();render();if(!by('page').hidden)restoreMusic(false)}
  else paintNote()
 }
 function neighbor(d){
@@ -203,13 +203,15 @@ function showLocation(){
  by('prev').href=neighbor(-1)
  by('next').href=neighbor(1)
  for(const [key,dir] of [['prev','上一'],['next','下一']])by(key).setAttribute('aria-label',dir+(place?'座城市':'盒磁带'))
- document.querySelector('.back').lastChild.textContent=place?' 返回地图':' 换磁带'
+ document.querySelector('.back').lastChild.textContent=' 返回桌面'
 }
 function render(){
  by('publication').hidden=true
  tape=tapeFor(index)
  const blank=tape<0,r=blank?records[index]:current()
  by('page').classList.toggle('blank',blank)
+ by('player').hidden=blank||by('page').hidden
+ markPins()
  by('mechanism').innerHTML=blank?drawing(index,'main',r.artist+' · 旅行手记'):drawing(tape,'main')
  document.querySelector('#slip .info').hidden=blank
  showLocation()
@@ -244,7 +246,7 @@ function stop(){
  if(loadingSource()){media.removeAttribute('src');media.load()}
  num=0
 }
-function clearAlbum(){stop();release()}
+function clearAlbum(){++audioRevision;stop();release()}
 function failed(){
  if(!loadingSource())return
  if(!alt&&song()[2]){
@@ -273,6 +275,7 @@ async function playUrl(url){
  }
 }
 function start(n=0){
+ ++audioRevision
  if(tape<0)return
  num=(n+playlist().length)%playlist().length;alt=false
  playUrl(song()[1])
@@ -322,16 +325,8 @@ by('showList').onclick=openList
 by('closeList').onclick=()=>list.close()
 list.onclick=e=>{if(e.target===list){const r=list.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)list.close()}}
 document.querySelectorAll('.localAudio').forEach(el=>el.onclick=()=>by('local').click())
-by('local').onchange=e=>{
- const batch=Array.from(e.target.files)
- if(!batch.length)return
- if(list.open)list.close()
- clearAlbum()
- files=batch.sort((a,b)=>a.name.localeCompare(b.name,'zh',{numeric:true})).map(f=>[f.name.replace(/\.[^.]+$/,''),URL.createObjectURL(f)])
- e.target.value=''
- start(0)
-}
-by('reset').onclick=()=>{list.close();clearAlbum();start(0)}
+by('local').onchange=importMusic
+by('reset').onclick=removeMusic
 // 点击后将原画从架上移到阅读位置，纸条从磁带下方滑出。
 let moves=[]
 function clearMotion(){
@@ -350,7 +345,7 @@ function takeSnapshot(button){
 function unfold(snapshot){
  if(reduced.matches)return
  const face=by('cassette'),dest=face.getBoundingClientRect()
- const delay=snapshot?490:250
+ const delay=snapshot?510:260
  if(snapshot){
   const x=snapshot.x+snapshot.width/2-dest.x-dest.width/2
   const y=snapshot.y+snapshot.height/2-dest.y-dest.height/2
@@ -359,19 +354,29 @@ function unfold(snapshot){
     {transform:'none'}],530)
  }else tween(face,[{opacity:0,transform:'translateY(-8%) rotate(-3deg)'},{opacity:1,transform:'none'}],310)
  tween(by('slip'),[{transform:'translateY(-102%)'},{transform:'translateY(-97%)',offset:.09},{transform:'translateY(0)'}],by('story').hidden?680:940,delay,'cubic-bezier(.3,.05,.16,1)')
- for(const el of document.querySelectorAll('#page nav,.underside,#page .sources')){
+ for(const el of document.querySelectorAll('#page nav,.noteTools,#player')){
   const nav=el.tagName==='NAV'
   tween(el,[{opacity:0},{opacity:1}],320,nav?delay*.65:delay+385)
  }
 }
 function showView(detail,snapshot){
+ const book=document.querySelector('.places'),bounds=book.getBoundingClientRect()
+ const change=document.body.classList.contains('detail')!==detail
  clearMotion()
  document.body.classList.toggle('detail',detail)
  by('library').hidden=detail
  by('page').hidden=!detail
+ by('player').hidden=!detail||tape<0
+ markPins()
+ by('hint').hidden=true
  by('nowTitle').title=detail?'查看曲目':'打开 '+current().title
  document.title=detail?(place?place[0]+' · 旅行手记':current().artist+' · '+current().title)+' | 面条面的磁带手记':'面条面的磁带手记'
  window.scrollTo({top:0,behavior:'instant'})
+ if(change&&!reduced.matches){
+  const after=book.getBoundingClientRect()
+  const dx=bounds.x-after.x+(bounds.width-after.width)/2,dy=bounds.y-after.y+(bounds.height-after.height)/2
+  tween(book,[{transform:'translate('+dx+'px,'+dy+'px) scale('+bounds.width/after.width+') rotate('+(detail?-1:0)+'deg)'},{transform:'rotate('+(detail?0:-1)+'deg)'}],550)
+ }
  if(detail)unfold(snapshot)
 }
 function pick(i,button){
@@ -381,9 +386,8 @@ function pick(i,button){
  if(fresh){clearAlbum();index=i;render()}else showLocation()
  if(location.hash!==hashFor(i))history.pushState(null,'',hashFor(i))
  showView(true,snap)
- if(fresh||!loadingSource()||media.ended){
-  start(0)
- }else if(media.paused)toggle()
+ if(!loadingSource())restoreMusic(true)
+ else if(media.paused)toggle()
 }
 
 
@@ -397,6 +401,7 @@ function route(){
  if(detail&&i!==index){clearAlbum();index=i;render()}
  else if(detail)showLocation()
  showView(detail)
+ if(detail&&!loadingSource())restoreMusic(false)
 }
 for(const [key,d] of [['prev',-1],['next',1]])by(key).onclick=e=>{
  if(!place&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();pick((index+d+tapeCount)%tapeCount)}
@@ -411,7 +416,7 @@ window.addEventListener('keydown',e=>{
  if(e.target.closest('#atlas')||e.defaultPrevented||editor.open||list.open||e.metaKey||e.ctrlKey||e.altKey||e.target.tagName==='INPUT')return
  if(e.code==='Space'&&!/BUTTON|A/.test(e.target.tagName)){e.preventDefault();if(!e.repeat)toggle()}
  if(e.key==='Escape'&&!by('page').hidden)location.hash='wall'
- if(!by('page').hidden&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();start(num+(e.key==='ArrowRight'?1:-1))}
+ if(tape>=0&&!by('page').hidden&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();start(num+(e.key==='ArrowRight'?1:-1))}
 })
 // 轻微的纸张与塑料颗粒，整页共用一小块纹理。
 function grain(){

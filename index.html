@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4ede1">
+<meta name="theme-color" content="#392821">
 
 <title>面条面的磁带手记</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='1' y='6' width='34' height='24' rx='4' fill='%23dfe577'/%3E%3Cpath fill='%23111' d='M5 10h26v12H5zM11 25h14l2 5H9z'/%3E%3Cg fill='white'%3E%3Ccircle cx='11' cy='16' r='3'/%3E%3Ccircle cx='25' cy='16' r='3'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=atlas1">
+<link rel="stylesheet" href="style.css?v=desk1">
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -18,59 +18,38 @@
 <symbol id="iArrow" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.65" fill="none" d="M3 12h18m-8-8 8 8-8 8"/></symbol>
 <symbol id="iCass" viewBox="0 0 44 31"><rect width="44" height="30" rx="4" fill="currentColor"/><path fill="#121311" d="M4 4H40V21H4ZM9 30l2-6h22l2 6"/><path fill="currentColor" d="M10 6H34V8H10Z"/><g fill="currentColor"><circle cx="12" cy="14" r="4"/><circle cx="32" cy="14" r="4"/></g><path stroke="currentColor" stroke-width="1.2" d="M18 14H26"/></symbol>
 </defs></svg>
-<div id="studio">
+<div class="light" aria-hidden="true"></div><div id="studio">
 <header class="top">
  <a href="#wall" class="logo" aria-label="返回磁带架"><svg viewBox="0 0 44 31"><use href="#iCass"/></svg>面条面的磁带手记</a><em>Tape Diary</em><span id="writerMark" hidden>作者发布版</span>
  <a class="home" href="https://github.com/miantiaomian">GitHub <svg class="ico ne"><use href="#iArrow"/></svg></a>
 </header>
 <main class="room">
- <section id="library" aria-label="旅行地图和磁带收藏">
-  <section class="places">
-   <div class="chapter"><h2><svg viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15M15 6v15"/></svg>旅行足迹</h2><span>07 座城市</span></div>
+
+ <section class="places" aria-label="手绘旅行地图">
    <div class="atlasBorder">
-    <div id="atlas" role="region" aria-label="旅行地图，可点击城市查看手记，放大后可拖动" tabindex="0">
-     <div id="world"><img src="atlas.svg" alt="中国与日本及周边海岸线" draggable="false"><div id="pins"></div></div>
-     <svg class="compass" viewBox="-54 -70 108 126" aria-hidden="true">
-      <g fill="none" stroke="currentColor"><circle r="37"/><circle r="33" stroke-width="2" stroke-dasharray="2 4.46"/><circle r="29"/></g>
-      <g id="spike" stroke="currentColor"><path d="M0 -48L-7 -7 0 0 7 -7Z" fill="#ffedcb"/><path d="M0 -48L-7 -7 0 0Z" fill="currentColor"/></g>
-      <use href="#spike" transform="rotate(90)"/><use href="#spike" transform="rotate(180)"/><use href="#spike" transform="rotate(270)"/>
-      <g id="rose" transform="scale(.65) rotate(45)"><use href="#spike"/><use href="#spike" transform="rotate(90)"/><use href="#spike" transform="rotate(180)"/><use href="#spike" transform="rotate(270)"/></g>
-      <circle r="4" fill="#a23620"/><text y="-52" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="bold" fill="currentColor">N</text>
-     </svg>
+    <div class="paperEdges"></div><div class="tab" aria-hidden="true"></div>
+    <div id="atlas" role="region" aria-label="旅行地图，点击图钉打开手记，拖动红线可以拨动它" tabindex="0">
+     <div id="world"><img src="atlas.svg?v=ink" alt="手绘东亚旅行地图" draggable="false"><svg id="thread" viewBox="0 0 1000 625" role="group" aria-label="旅行红线，按住拖动，松开回弹"></svg><div id="pins"></div></div>
+     <div class="crease"></div>
      <div id="zoom"><button type="button" id="plus" aria-label="放大地图">+</button><button type="button" id="minus" aria-label="缩小地图">−</button><button type="button" id="resetMap" aria-label="复位地图"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M15 20h5v-5"/></svg></button></div>
     </div>
+    <div class="loops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="clip" aria-hidden="true"></div>
+    <span id="hint" hidden></span>
    </div>
-   <div class="atlasFoot"><span>点击城市，打开手记</span><small>EAST ASIA &nbsp; / &nbsp; 98°–148° E</small></div>
-  </section>
-  <section class="collection">
-   <div class="chapter"><h2><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M5 20l2-4h10l2 4M8 12h8"/><circle cx="8" cy="10" r="2"/><circle cx="16" cy="10" r="2"/></svg>磁带收藏</h2><span>14 盒磁带</span></div>
+ </section>
+ <section id="library" aria-label="桌上的磁带">
+   <div class="pencil" aria-hidden="true"></div>
    <div id="stack"></div>
-   <div class="atlasFoot"><span id="hint">选一盒磁带听听</span><small id="tapeNo">01 – 14</small></div>
    <div id="myDrafts"></div>
-  </section>
  </section>
  <article class="left" id="page" hidden>
-   <nav><div class="navLeft"><a href="#wall" class="back"><svg class="ico rev"><use href="#iArrow"/></svg> 换磁带</a><a href="#story" id="readNote" hidden>手记 ↓</a></div><div><a id="prev" aria-label="上一盒磁带"><svg class="ico rev"><use href="#iArrow"/></svg></a><span id="count"></span><a id="next" aria-label="下一盒磁带"><svg class="ico"><use href="#iArrow"/></svg></a></div></nav>
+   <nav><div class="navLeft"><a href="#wall" class="back"><svg class="ico rev"><use href="#iArrow"/></svg> 返回桌面</a><a href="#story" id="readNote" hidden>手记 ↓</a></div><div><a id="prev" aria-label="上一盒磁带"><svg class="ico rev"><use href="#iArrow"/></svg></a><span id="count"></span><a id="next" aria-label="下一盒磁带"><svg class="ico"><use href="#iArrow"/></svg></a></div></nav>
    <p id="publication" role="status" hidden></p>
    <div class="keepsake">
     <div class="tapeFace" id="cassette" role="group" aria-label="磁带播放器">
       <div id="mechanism"></div>
-      <button class="film toggle" aria-label="播放"></button>
-        <span class="maglabel">
-       <button id="nowTitle" aria-label="查看曲目"><span id="number"></span><b id="track"></b></button>
-       <span class="counter"><time id="elapsed">0:00</time> / <time id="duration">0:30</time></span>
-       <input type="range" id="seek" min="0" max="1000" value="0" aria-label="播放进度">
-      </span>
-
-     <div class="transport">
-       <button id="showList" aria-label="曲目列表" title="曲目列表"><svg class="ico"><use href="#iList"/></svg></button>
-       <button id="prevSong" aria-label="上一首" title="上一首"><svg class="ico rev"><use href="#iNext"/></svg></button>
-       <button id="power" class="toggle" aria-label="播放"><svg class="ico"><use href="#iPlay"/></svg></button>
-       <button id="nextSong" aria-label="下一首" title="下一首"><svg class="ico"><use href="#iNext"/></svg></button>
-       <button id="editNote" aria-label="编辑手记" aria-haspopup="dialog" title="编辑手记"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM15 5l4 4M4 16l4 4"/></svg>编辑手记</button>
-     </div>
     </div>
-
     <div id="slit">
      <div id="slip">
       <div id="placeTitle" hidden></div><div class="info">
@@ -86,9 +65,22 @@
      </div>
     </div>
    </div>
-   <div class="underside"><span id="playstate" role="status"></span><label class="volume" title="音量"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><input id="volume" type="range" min="0" max="100" value="72" aria-label="音量"></label></div>
-   <div class="sources"><a id="outside" target="_blank" rel="noopener noreferrer"></a><a id="extra" target="_blank" rel="noopener noreferrer"></a><button class="localAudio">播放本地音频</button></div>
+ <div class="noteTools"><button id="editNote" aria-label="编辑手记" aria-haspopup="dialog" title="编辑手记"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM15 5l4 4M4 16l4 4"/></svg>编辑手记</button></div>
  </article>
+ <section id="player" hidden aria-label="收听专辑"><span class="maglabel">
+       <button id="nowTitle" aria-label="查看曲目"><span id="number"></span><b id="track"></b></button>
+       <span class="counter"><time id="elapsed">0:00</time> / <time id="duration">0:30</time></span>
+       <input type="range" id="seek" min="0" max="1000" value="0" aria-label="播放进度">
+      </span>
+
+     <div class="transport">
+       <button id="showList" aria-label="曲目列表" title="曲目列表"><svg class="ico"><use href="#iList"/></svg></button>
+       <button id="prevSong" aria-label="上一首" title="上一首"><svg class="ico rev"><use href="#iNext"/></svg></button>
+       <button id="power" class="toggle" aria-label="播放"><svg class="ico"><use href="#iPlay"/></svg></button>
+       <button id="nextSong" aria-label="下一首" title="下一首"><svg class="ico"><use href="#iNext"/></svg></button>
+       </div><div class="underside"><span id="playstate" role="status"></span><label class="volume" title="音量"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><input id="volume" type="range" min="0" max="100" value="72" aria-label="音量"></label></div>
+   <div class="sources"><a id="outside" target="_blank" rel="noopener noreferrer"></a><a id="extra" target="_blank" rel="noopener noreferrer"></a><button class="localAudio">导入完整歌曲</button></div>
+ </section>
 </main>
 </div>
 <div id="compact">
@@ -98,8 +90,8 @@
 </div>
 <dialog id="playlist" aria-labelledby="albumName">
  <div class="dialogTop"><div><h2 id="albumName"></h2><p id="sourceName"></p></div><button id="closeList" aria-label="关闭">×</button></div>
- <ol id="tracks"></ol>
- <div class="sources"><a id="toMusic" target="_blank" rel="noopener noreferrer"></a><button class="localAudio">播放本地音频</button><button id="reset" hidden>切回专辑</button></div>
+ <ol id="tracks"></ol><p class="importHelp">导入自己拥有的音频后，按原时长连续播放。文件仅保存在此浏览器。</p>
+ <div class="sources"><a id="toMusic" target="_blank" rel="noopener noreferrer"></a><button class="localAudio">导入完整歌曲</button><button id="reset" hidden>移除本地副本</button></div>
 </dialog>
 <dialog id="editor" aria-labelledby="editTitle">
  <form id="noteForm">
@@ -124,9 +116,10 @@
 </dialog>
 <audio id="audio" preload="none"></audio><input type="file" accept="audio/*,.flac,.mp3,.wav,.m4a,.ogg" multiple id="local" hidden>
 <script src="albums.js"></script>
-<script src="cases.js?v=atlas1"></script>
-<script src="photos.js?v=atlas1"></script>
-<script src="publish.js?v=atlas1"></script>
-<script src="app.js?v=atlas1"></script>
+<script src="cases.js?v=desk1"></script>
+<script src="photos.js?v=desk1"></script>
+<script src="publish.js?v=desk1"></script>
+<script src="library.js?v=desk1"></script>
+<script src="app.js?v=desk1"></script>
 </body></html>
 
