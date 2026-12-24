@@ -84,34 +84,39 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 #foot{border-top:1px solid;border-bottom:0;margin-top:15px;padding:8px 0 0;letter-spacing:.045em;line-height:1.5}
 #switcher{display:flex;align-items:center;position:absolute;transform:translateX(-50%);gap:12px;color:#b8b5ad;font:13px var(--mono);letter-spacing:.08em}
 #switcher button{font:19px Arial;width:40px;height:42px}
-#ticket{width:min(670px,91vw);margin:6vh auto;padding:clamp(20px,4vw,42px);position:relative;--ink:#a43326}
-#ticket:before,#ticket:after{content:"";position:absolute;inset:0 0 auto;height:6px;background:radial-gradient(circle at 50% 0,#060606 3.5px,transparent 4px) center top/13px 6px}
-#ticket:after{top:auto;bottom:0;transform:rotate(180deg)}
-#ticket .stub{font-size:13px;letter-spacing:.12em}
-.bill{display:flex;align-items:center;justify-content:space-between;margin:16px 0 23px}
-.bill i{width:25%;height:34px;background:repeating-linear-gradient(90deg,#25211e 0 2px,transparent 2px 4px,#25211e 4px 5px,transparent 5px 8px,#25211e 8px 12px,transparent 12px 14px,#25211e 14px 15px,transparent 15px 17px,#25211e 17px 19px,transparent 19px 23px)}
-h1{font-size:clamp(26px,4vw,36px);margin:0;letter-spacing:.06em}
-#ticket nav{display:flex;gap:22px;font:16px var(--mono)}
-#ticket nav button{padding:5px 0 3px;border-bottom:1px solid}
-#ticket h2{font:700 24px var(--mono);margin:32px 0 0;padding-bottom:8px;color:var(--ink);border-bottom:1px solid;scroll-margin-top:20px}
-.gig{display:grid;grid-template-columns:64px 1fr 34%;align-items:baseline;column-gap:12px;padding:12px 0;border-bottom:1px dashed #65594256}
-.gig time{font:14px var(--mono);letter-spacing:.03em}
-.gig span{font-weight:600}
-.gig small{font-size:14px;text-align:right;color:#695a4f}
-.gig a{color:var(--ink)}
-.gig a:after{content:' ↗';font:15px Arial}
-.return{margin-top:30px;color:var(--ink)}
 #notice{position:fixed;left:50%;top:8px;z-index:6;transform:translateX(-50%);background:#2c2926;color:white;padding:.6em 1.3em;border-radius:24px;font-size:14px;text-align:center;max-width:80vw}
 @media(max-width:550px){
-.gig{grid-template-columns:52px 1fr;gap:3px 8px}.gig small{grid-column:2;text-align:left;font-size:12px}
-#ticket nav{justify-content:space-between;gap:0}
-#ticket .stub{font-size:11px}
 #story{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #ticket .bill h1{display:block} #story{white-space:pre-line;text-wrap:pretty} #story p{margin:0 0 .68em} #stage{scrollbar-gutter:stable both-edges}
 
 #story{white-space:normal}#story p{white-space:pre-wrap}#slit{pointer-events:none}#sheet{pointer-events:auto}#stage canvas{touch-action:pan-y pinch-zoom}
+
+#pins{position:absolute;pointer-events:none}
+.pin{pointer-events:auto;position:absolute;display:grid;place-items:center;width:17px;height:17px;transform:translate(-50%,-50%);border-radius:50%;touch-action:manipulation}
+.pin:after{content:'';width:8px;height:8px;background:radial-gradient(circle at 34% 26%,#f5e2ce 0 9%,#443630 14%,#131111 60%);box-shadow:0 1px 3px #27180cca;border-radius:50%;transition:transform .15s}
+.pin[aria-expanded=true]{z-index:1}
+.pin[aria-expanded=true]:after{transform:scale(1.3);background:radial-gradient(circle at 36% 27%,#ffe5c9 0 9%,#db3027 15%,#9e100d 66%);box-shadow:0 0 0 3px #c7252138}
+#appear{position:absolute;opacity:0;visibility:hidden;color:#eeeae4;font-size:15px;line-height:1.4;letter-spacing:.02em;overflow:auto;scrollbar-width:thin;scrollbar-color:#555 #080808;overscroll-behavior:contain;transition:opacity .2s,visibility .2s;scroll-snap-type:y proximity}
+#appear.on{opacity:1;visibility:visible}
+#appear>div{scroll-snap-align:start;padding:0 4px 16px}
+#appear time{color:#aaa6a1;font:13px/1.65 var(--mono);letter-spacing:.07em}
+#appear>div>div:first-of-type{color:#dad6d1;font-size:13px;margin:3px 0}
+#appear.compact{font-size:14px;text-align:center}
+#appear.compact>div{padding:2px 4px 14px}
+#appear.compact.on~#switcher{visibility:hidden}
+#slit.inMesh{pointer-events:none;opacity:0;overflow:hidden;padding:0}
+#slit.inMesh #sheet{pointer-events:none}
+#stage canvas{touch-action:pan-y pinch-zoom}
+@media(pointer:coarse){.pin{width:21px;height:21px}}
+
+@media(prefers-reduced-motion:no-preference){
+ #appear.on>div>div{animation:ink .2s ease-out .09s both}
+ #appear.on>div>div:last-child{animation-delay:.16s}
+ @keyframes ink{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+}
+@media(max-width:679px){#appear.compact.on~#switcher{visibility:visible}}
 </style>
 <body class="wall"><svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <pattern id="age" patternUnits="userSpaceOnUse" width="160" height="160"><image id="paperGrain" width="160" height="160" opacity=".27"/></pattern>
@@ -130,56 +135,7 @@ h1{font-size:clamp(26px,4vw,36px);margin:0;letter-spacing:.06em}
 <symbol id="iCass" viewBox="0 0 44 31"><rect width="44" height="30" rx="4" fill="currentColor"/><path fill="#121311" d="M4 4H40V21H4ZM9 30l2-6h22l2 6"/><path fill="currentColor" d="M10 6H34V8H10Z"/><g fill="currentColor"><circle cx="12" cy="14" r="4"/><circle cx="32" cy="14" r="4"/></g><path stroke="currentColor" stroke-width="1.2" d="M18 14H26"/></symbol>
 </defs></svg>
 <section id="desk"><div id="library"><div id="stack"></div>
-<div class="hint"><span>01 — 14</span><a href="#live" id="shows"><svg width="23" height="16" viewBox="0 0 23 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 2h21v4a2 2 0 0 0 0 4v4H1v-4a2 2 0 0 0 0-4z"/><path stroke-dasharray="2 1" d="M15 2v12"/></svg>演出记录</a></div></div></section>
-<section id="live"><article id="ticket" tabindex="-1"><div class="stub"><span>LIVE ARCHIVE</span><span>2024 – 2027</span></div>
-<div class="bill"><h1>演出记录</h1><i aria-hidden="true"></i></div>
-<nav aria-label="按年份查看演出"><button data-year="2024">2024</button><button data-year="2025">2025</button><button data-year="2026">2026</button><button data-year="2027">2027</button></nav>
-<h2 id="year-2024">2024</h2>
-<div class="gig"><time>06.29</time><span><a href="#album-14">泡泡岛音乐节</a></span><small>贵阳</small></div>
-<div class="gig"><time>09.29</time><span>陶喆</span><small>泉州</small></div>
-<h2 id="year-2025">2025</h2>
-<div class="gig"><time>05.25</time><span>草莓音乐节</span><small>福州</small></div>
-<div class="gig"><time>06.14</time><span>大洋湾</span><small>盐城</small></div>
-<div class="gig"><time>06.15</time><span>大洋湾</span><small>盐城</small></div>
-<div class="gig"><time>06.16</time><span>不显名</span><small>南京 · 1701</small></div>
-<div class="gig"><time>06.18</time><span>本能实业</span><small>南京 · 1701</small></div>
-<div class="gig"><time>06.20</time><span><a href="#album-14">当代电影大师</a></span><small>重庆 · 寅派动力</small></div>
-<div class="gig"><time>06.26</time><span>椅子乐团</span><small>上海 · 摩登天空</small></div>
-<div class="gig"><time>10.11</time><span>邻居之声</span><small>武汉 · 野声社区</small></div>
-<div class="gig"><time>10.12</time><span>犬儒</span><small>武汉 · MAO</small></div>
-<div class="gig"><time>10.18</time><span>neversay goodbye</span><small>武汉 · 守宫</small></div>
-<div class="gig"><time>10.19</time><span>二周年</span><small>武汉 · 回授</small></div>
-<div class="gig"><time>11.01</time><span>鱼条</span><small>上海</small></div>
-<div class="gig"><time>11.05</time><span>sonya</span><small>武汉 · 回授</small></div>
-<div class="gig"><time>11.09</time><span>国足捉迷藏</span><small>武汉 · prison</small></div>
-<div class="gig"><time>11.29</time><span>中西部情绪麻将</span><small>武汉 · 守宫</small></div>
-<div class="gig"><time>12.13</time><span>sillyfunction / silentAugest</span><small>武汉 · 微线体</small></div>
-<div class="gig"><time>12.22</time><span>上秋</span><small>武汉 · 野声社区</small></div>
-<div class="gig"><time>12.26</time><span>武汉之声</span><small>武汉 · VOX</small></div>
-<h2 id="year-2026">2026</h2>
-<div class="gig"><time>跨年</time><span>明天我恐惧对抗</span><small>武汉 · 回授</small></div>
-<div class="gig"><time>01.01</time><span>国足</span><small>武汉 · 不晚</small></div>
-<div class="gig"><time>01.24</time><span>匿名私聊</span><small>武汉 · CH8</small></div>
-<div class="gig"><time>01.31</time><span>洗狗狗与灰太龙</span><small>武汉 · 野声社区</small></div>
-<div class="gig"><time>02.23</time><span>v是兔子 x 哥伦比亚</span><small>武汉 · 回授</small></div>
-<div class="gig"><time>04.18</time><span>脏手指</span><small>武汉 · VOX</small></div>
-<div class="gig"><time>05.15</time><span>上秋</span><small>武汉 · VOX</small></div>
-<div class="gig"><time>05.16</time><span>小狗的骨头</span><small>武汉 · VOX</small></div>
-<div class="gig"><time>05.17</time><span>恐龙怎么叫专场</span><small>武汉 · 守宫</small></div>
-<div class="gig"><time>06.22</time><span>夏至音乐日</span><small>武汉 · VOX</small></div>
-<div class="gig"><time>07.04</time><span>moss</span><small>武汉 · 青山</small></div>
-<div class="gig"><time>07.31</time><span>4HZN PRESENTS</span><small>香港 · MOM</small></div>
-<div class="gig"><time>08.27</time><span>木飞伞</span><small>武汉 · 回授</small></div>
-<div class="gig"><time>08.28</time><span>阳台心事</span><small>武汉 · 野声社区</small></div>
-<div class="gig"><time>09.24</time><span>午夜乒乓</span><small>武汉 · 回授</small></div>
-<div class="gig"><time>10.31</time><span>第五届武汉高校联合音乐节</span><small>武汉 · 看见展演</small></div>
-<div class="gig"><time>11.29</time><span>advantage lucy</span><small>东京 · clubque</small></div>
-<div class="gig"><time>12.25</time><span>中西部情绪麻将</span><small>武汉 · 野声社区</small></div>
-<div class="gig"><time>12.26</time><span>想想</span><small>武汉 · VOX</small></div>
-<h2 id="year-2027">2027</h2>
-<div class="gig"><time>01.01</time><span>The cilent cry V是兔子 酸的房间</span><small>合肥</small></div>
-
-<button class="return">← 磁带架</button></article></section>
+</div></section>
 <main id="stage" aria-label="磁带与手记" tabindex="-1">
 <canvas aria-label="打开的磁带盒和地图"></canvas>
 <div id="slit" hidden><article id="sheet">
@@ -187,9 +143,10 @@ h1{font-size:clamp(26px,4vw,36px);margin:0;letter-spacing:.06em}
 <div class="heading"><div class="cover"><img alt=""></div><div><h2></h2><div id="title"></div></div></div>
 <div id="story"></div><div id="photos"></div><div id="foot"></div>
 </article></div>
+<div id="pins" hidden></div><aside id="appear" aria-live="polite" aria-hidden="true"></aside>
 <div id="switcher" hidden><button id="prev" aria-label="上一盒">←</button><span id="count"></span><button id="next" aria-label="下一盒">→</button></div>
 <p id="loading">正在打开磁带…</p>
 </main>
 <p id="notice" role="status" hidden></p>
 
-<script src="diary-v4.js"></script></body></html>
+<script src="diary-v5.js"></script></body></html>
