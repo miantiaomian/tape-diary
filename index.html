@@ -222,16 +222,7 @@ body.transfer{overflow:hidden}
 #stage.plain #sheet{overflow-wrap:anywhere}
 #stage.plain #photos img{max-width:100%}
 
-/* 票根始终在首页，窄屏时排在磁带上方。 */
-#desk.with-tickets{gap:clamp(82px,10vw,174px);padding-block:max(58px,6svh)}
-#desk.with-tickets #library{flex:none;min-width:0;width:min(43vw,54svh,545px)}
-#ticketShelf{flex:none;width:clamp(255px,24.5vw,365px);position:relative;isolation:isolate;color:#d8d4cd;padding-bottom:20px}
-.ticket-head{display:flex;align-items:center}
-.ticket-head{font-weight:500;font-size:13px;letter-spacing:.08em;gap:11px;margin-bottom:12px;min-height:40px}
-.ticket-total{font:12px/1.5 var(--mono);color:#9e9992;letter-spacing:.03em}
-#ticketSlot{position:relative;transform:rotate(-2.3deg);isolation:isolate;filter:drop-shadow(1px 4px 5px #0009);touch-action:pan-y pinch-zoom}
-#ticketSlot .ticket-print{position:relative;transition:transform .22s ease;filter:drop-shadow(0 2px 3px #0005)}
-/* The lower paper edges remain within the clear rim of the open lid. */
+
 .ticket-print{position:relative;display:block;width:100%;line-height:0;isolation:isolate;touch-action:pan-y pinch-zoom}
 .ticket-face{position:relative;display:block;filter:drop-shadow(0 2px 2px #0005)}
 .ticket-stack:before,.ticket-stack:after{
@@ -243,24 +234,11 @@ body.transfer{overflow:hidden}
 #appear .ticket-stack{transform:rotate(-1.8deg);touch-action:pinch-zoom}
 #appear .ticket-stack[data-layers="3"]:before{transform:rotate(5.5deg) translate(2%,1%)}
 #appear .ticket-stack .live-ticket{touch-action:pinch-zoom}
-@media(hover:hover){#ticketSlot button.ticket-print:hover{transform:translateY(-4px) rotate(1deg)}}
 
-
-@media(max-width:820px) and (orientation:portrait),(max-width:699px){
- #desk.with-tickets{flex-direction:column;gap:clamp(37px,5.6svh,65px);padding:54px 0 58px}
- #desk.with-tickets #library{width:min(73.1vw,385px)}
- #ticketShelf{order:-1;width:min(71vw,306px);padding-bottom:0}
- .ticket-head{margin-bottom:6px;font-size:12px}
-}
-@media(min-width:700px) and (max-height:540px) and (orientation:landscape){
- #desk.with-tickets #library{width:clamp(255px,40vw,343px)}
- #ticketShelf{width:clamp(226px,29vw,275px)}
- #desk.with-tickets{padding-top:52px;gap:10vw}
-}
-@media(max-width:699px) and (max-height:430px) and (orientation:landscape){
- #desk.with-tickets{justify-content:flex-start}
- #ticketShelf{width:min(68vw,265px)}
-}
+#stage.closed{scrollbar-gutter:auto;overflow:hidden;touch-action:none}
+#stage.closed canvas{cursor:grab;touch-action:none}
+#stage.closed canvas:active{cursor:grabbing}
+#stage.closed :is(#music,#slit,#switcher,#appear,#pins),body:has(#stage.closed) #editTape .editLabel{display:none!important}
 </style>
 <body class="wall"><svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <pattern id="age" patternUnits="userSpaceOnUse" width="160" height="160"><image id="paperGrain" width="160" height="160" opacity=".27"/></pattern>
@@ -323,4 +301,4 @@ body.transfer{overflow:hidden}
  <div class="sources"><button id="toggleList"></button><button id="addMusic">添加本机歌曲</button><button id="reset" hidden>移除本地副本</button></div>
 </dialog>
 
-<script src="diary-v16.js"></script></body></html>
+<script src="diary-v18.js"></script></body></html>

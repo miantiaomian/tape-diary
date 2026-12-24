@@ -1,17 +1,15 @@
 # 磁带架
 
-[挑一盒磁带](https://miantiaomian.github.io/tape-diary/)　·　[读当代电影大师的手记](https://miantiaomian.github.io/tape-diary/#album-14)
+[挑一盒磁带](https://miantiaomian.github.io/tape-diary/?v=18)　·　[当代电影大师](https://miantiaomian.github.io/tape-diary/?v=18#album-14)　·　[查看源码](https://github.com/miantiaomian/tape-diary-source)
 
-[![十四盒磁带与演出票根](preview/shelf-tickets.png)](https://miantiaomian.github.io/tape-diary/)
+[![十四盒磁带](preview/shelf-tickets.png)](https://miantiaomian.github.io/tape-diary/?v=18)
 
-点一盒磁带，盒盖打开，纸条从磁带里慢慢送出来。往下滚动可以读完手记、看照片。
+点一盒磁带把它取出来。按住拖动或滚动鼠标滚轮，看看封面和侧面。松手后它会沿着原来的方向转一会儿，停下来后慢慢自转。
 
-点一下首页的票根，就能翻到下一张。手机上也可以左右轻扫。
+再点一下盒子，就能看到手记、照片和演出地图。把鼠标移到地图的图钉上，或在手机上轻点图钉，盒盖里就会出现那座城市的票根。点叠在一起的票根可以翻到下一张。
 
-打开磁带，刚选的票根就放在透明盒盖里。把鼠标移到下方地图的图钉上，或在手机上轻点图钉，就能看到那座城市的演出。同城有多场时，票根会叠在一起，点一下翻一张，翻完回到第一张。
+[![重庆演出票根和当代电影大师的手记](preview/story-tickets.png)](https://miantiaomian.github.io/tape-diary/?v=18#album-14)
 
-[![盒盖里的武汉演出票根和当代电影大师的手记](preview/story-tickets.png)](https://miantiaomian.github.io/tape-diary/#album-14)
+点黑色空白处或按 Esc 回到磁带架。开启系统的「减少动态效果」后，磁带只在手动转动时旋转。
 
-点黑色空白处或按 Esc 回到磁带架，左右方向键可以换一盒。
-
-网页使用 Blender 建模和 Three.js 渲染。地图的地形轮廓来自 [Natural Earth](https://www.naturalearthdata.com/)。公开手记保存在 [entries.json](entries.json)，照片放在 covers 和 pictures 目录。
+网页使用 Blender 建模和 Three.js 渲染。地图的地形轮廓来自 [Natural Earth](https://www.naturalearthdata.com/)。个人手记及照片未授权再使用。
