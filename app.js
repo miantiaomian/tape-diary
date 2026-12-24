@@ -350,8 +350,8 @@ function unfold(snapshot){
   const x=snapshot.x+snapshot.width/2-dest.x-dest.width/2
   const y=snapshot.y+snapshot.height/2-dest.y-dest.height/2
   tween(face,[{transform:'translate('+x+'px,'+y+'px) scale('+snapshot.width/dest.width+')'},
-    {transform:'translate('+x*.45+'px,'+y*.36+'px) rotate(-4deg) scale(.73)',offset:.42},
-    {transform:'none'}],530)
+    {transform:'translate('+x*.85+'px,'+y*.88+'px) rotate(-3deg) scale(.7,.25)',offset:.23},{transform:'translate('+x*.42+'px,'+y*.34+'px) rotate(-5deg) scale(.82,.72)',offset:.56},
+    {transform:'rotate(-2deg)'}],565)
  }else tween(face,[{opacity:0,transform:'translateY(-8%) rotate(-3deg)'},{opacity:1,transform:'none'}],310)
  tween(by('slip'),[{transform:'translateY(-102%)'},{transform:'translateY(-97%)',offset:.09},{transform:'translateY(0)'}],by('story').hidden?680:940,delay,'cubic-bezier(.3,.05,.16,1)')
  for(const el of document.querySelectorAll('#page nav,.noteTools,#player')){
@@ -400,7 +400,8 @@ function route(){
  const detail=!!records[i]
  if(detail&&i!==index){clearAlbum();index=i;render()}
  else if(detail)showLocation()
- showView(detail)
+ const source=detail&&place&&tape>=0&&!by('library').hidden?document.querySelector('.tape[data-album="'+tape+'"]'):null
+ showView(detail,takeSnapshot(source))
  if(detail&&!loadingSource())restoreMusic(false)
 }
 for(const [key,d] of [['prev',-1],['next',1]])by(key).onclick=e=>{
@@ -426,6 +427,7 @@ function grain(){
  g.putImageData(px,0,0)
  const url=c.toDataURL()
 
+ by('paperGrain').setAttribute('href',url)
  root.style.setProperty('--noise','url('+url+')')
 }
 grain()

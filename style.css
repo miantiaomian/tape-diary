@@ -262,10 +262,10 @@ body:not(.detail).loaded #compact{display:flex;max-width:calc(100% - 32px);width
 /* 顶视桌面，画布大小以桌面宽度为准。 */
 :root{--base:#443128;--ink:#fff1dc;--acid:#facf91;--red:#b3221e;color-scheme:light}
 html{scrollbar-gutter:auto}
-body{position:relative;min-height:100svh;background:linear-gradient(113deg,#2215106b,transparent 32%,#6c3c1312 76%,#160b0b4d),repeating-linear-gradient(1deg,#160e0b1e 0,#68463213 1px,transparent 3px),#654634;isolation:isolate}
-body:before{position:absolute;z-index:-2;background:url('wood.svg') center top/1320px auto,var(--noise);opacity:.33;mix-blend-mode:multiply}
-.light{position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 63% 73% at 46% 40%,#fec78951,#c2874326 60%,#160d0b52 100%)}
-body:after{position:absolute;content:"";inset:0;pointer-events:none;z-index:19;background:linear-gradient(123deg,#24140f40,transparent 15%,#ffedbb10 24%,transparent 50%,#280d0408 72%,#140d0a33),var(--noise);mix-blend-mode:multiply;opacity:.11}
+body{position:relative;min-height:100svh;isolation:isolate}
+
+
+
 #studio{margin:auto;width:min(100%,153svh,1680px);padding:0;container-type:inline-size}
 .top,.detail .top{position:absolute;display:flex;top:1.65cqw;left:2.6%;width:94.8%;z-index:8;pointer-events:none;margin:0}
 .top a{pointer-events:auto}
@@ -274,35 +274,69 @@ body:after{position:absolute;content:"";inset:0;pointer-events:none;z-index:19;b
 .top em{position:absolute;left:3.3%;top:113%;font:bold italic 1.52cqw/1 Georgia,serif;letter-spacing:-.02em;transform:rotate(-6deg);color:#eac193}
 #writerMark{position:absolute;top:130%;right:0;color:#f1d5a2;font-size:12px}
 .home{color:inherit;font:600 14px var(--mono)}
-body:not(.detail) #studio{position:relative;top:max(0px,calc(50svh - min(32.5vw,49.72svh,546px)))}
+body:not(.detail) #studio{position:relative}
 .room{display:block;position:relative;width:100%;isolation:isolate}
 #library,body:not(.detail) #library{display:block;width:100%;height:65cqw;position:relative}
-#stack{position:absolute;inset:0}
-.tape{position:absolute;left:var(--x);top:var(--y);width:13.75%;display:block;transform:translate(-50%,-50%) rotate(var(--a));transition:transform .22s,filter .22s;z-index:2}
-.tape,.tapeFace{filter:drop-shadow(1px 2px 0 #2d2820) drop-shadow(0 3px .25px #151110) drop-shadow(3px 5px 4px #150e09a6)}
-.tape:focus-visible,.tape:hover{z-index:7;transform:translate(-50%,-54%) rotate(var(--a));filter:drop-shadow(1px 2px 0 #171615) drop-shadow(0 2px .3px #201c17) drop-shadow(4px 9px 5px #190e09be)}
-.tape:active{transform:translate(-50%,-49%) rotate(var(--a))}
+/* 纸地图和磁带盒，共用一个俯视桌面。 */
+:root{--base:#000}
+html,body{background:#000}
+body::before,body::after{display:none}
+#studio{width:min(100%,160svh,1720px)}
+body:not(.detail) #studio{top:max(0px,calc(50svh - min(31vw,49.6svh,533px)))}
+.top,.logo,.top em{color:#f4f1e8}
+.top em{color:#b2b0a9}
+#library,body:not(.detail) #library{height:62cqw}
+.places{position:absolute;left:23%;width:54%;top:8.6cqw;transform:rotate(-1deg);z-index:3;filter:drop-shadow(0 4px 2px #0008)}
+.atlasBorder{position:relative;padding:2.35% 2.18% 2.5%;background:#f6efdc;isolation:isolate;clip-path:polygon(.15% 1%,8% .83%,16% .46%,25% .98%,35% .6%,49.6% .2%,50% .44%,50.3% .22%,58% .46%,75% 1.1%,88% .68%,99.65% .3%,99.98% 10%,99.72% 32%,99.99% 50%,99.75% 67%,100% 94%,99.62% 99%,86% 99.24%,75% 99.91%,62% 99.52%,50.2% 99%,49.9% 98.78%,49.6% 99.07%,35% 99.43%,25% 99.91%,17% 99.57%,.26% 98.99%,.51% 80%,.06% 63%,.27% 50%,0% 32%,.36% 16%)}
+.atlasBorder:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--noise);mix-blend-mode:multiply;opacity:.32}
+.atlasBorder:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:
+ linear-gradient(to bottom,transparent 0%,#6033040b 51%,#7e521d21 54.67%,#5e37043d 54.95%,#fffff8a6 55.21%,#fdf6de42 55.9%,transparent 60%),
+ repeating-linear-gradient(90deg,#794f1724 0%,#543a0d13 .35%,#76563409 2.8%,transparent 9%,#fffef42b 22%,#fffef455 24.78%,#fffef495 25%,#72491145 25.14%,#68390418 26%,#7a431409 29.6%,transparent 42%,#56371412 49.81%,#57390630 50%),
+ linear-gradient(90deg,transparent 49.78%,#73562954 49.96%,#fffef484 50.11%,transparent 50.44%);opacity:.57}
+#atlas{outline:1px solid #33291f7a;outline-offset:3px}
+#atlas:focus-visible{outline:2px solid #aa291d}
+#world img{opacity:1}
+#zoom{background:#fcf9ede8}
+#hint{position:absolute;bottom:4.8%;left:50%;transform:translateX(-50%);width:max-content;max-width:74%;padding:.48em 1em;background:#1b1918;color:#fffaf0;font-size:clamp(12px,1.04cqw,16px);text-align:center;z-index:5;pointer-events:none}
+#stack{position:absolute;inset:0;pointer-events:none;z-index:4}
+.pile{position:absolute;width:19.65%;isolation:isolate;transform:rotate(var(--lean))}
+.pile0{top:24.6cqw;left:2.1%;--lean:-2.4deg;--slide:5%}
+.pile1{top:51.3cqw;left:38.2%;width:23.6%;--lean:.8deg;--slide:4.6%}
+.pile2{top:29.3cqw;right:2.1%;--lean:2.2deg;--slide:-5%}
+.tape{position:relative;display:block;width:100%;aspect-ratio:8.28;pointer-events:auto;transition:transform .24s cubic-bezier(.2,.75,.2,1),filter .22s}
+.tape .shell{position:absolute;width:100%;height:100%;left:0;top:0;pointer-events:none;overflow:visible}
+.tape .lid{pointer-events:visiblePainted}
+#library{overflow:clip}
+#myDrafts{top:auto;bottom:0;max-height:9cqw;overflow-y:auto;max-width:31%;padding:0 1%}
+@media(max-width:760px){#myDrafts{position:relative;top:149cqw;max-width:100%;max-height:none}body:not(.detail) #studio #library{overflow:visible}}
+.tape .narrowLid{display:none}
+.tape:focus-visible{outline:1px dashed #ebddbb;outline-offset:1px}
+.tape:focus-visible,.tape:hover{transform:translateX(var(--slide));filter:brightness(1.16)}
+.tape:active{filter:brightness(1.27)}
 .drawing{width:100%;height:auto;display:block;pointer-events:none}
+.tapeFace{filter:drop-shadow(0 3px 0 #161610) drop-shadow(2px 4px 5px #0009)}
 #myDrafts{position:absolute;top:100%;left:2%;z-index:12}
 #myDrafts a{color:#ffebc4}
-#hint{position:absolute;left:50%;top:92%;transform:translate(-50%,-50%) rotate(-1deg);width:max-content;max-width:90%;padding:.45em .9em;background:#232120;color:#fffae9;font-size:clamp(12px,1.02cqw,16px);text-align:center;z-index:5;box-shadow:2px 2px 2px #21150832;pointer-events:none}
-.pencil{position:absolute;left:2%;bottom:8%;width:1.4%;height:26%;border-radius:2px;transform:rotate(-19deg);transform-origin:top;background:linear-gradient(to bottom,#f3a798 7%,#c6a25c 7.5%,#eed898 8%,#c89959 10%,#eed898 11%,#946136 12%,transparent 12.5%),linear-gradient(90deg,#721909 19%,#c13822 21% 63%,#eb5c3e 65% 95%,#5d251e);box-shadow:.22cqw .44cqw .32cqw #150d0780;border:1px solid #331e17}
-.pencil:after{content:"";position:absolute;inset:99% -1px -18%;background:linear-gradient(#edc28d 68%,#211e1a 69%);clip-path:polygon(0 0,100% 0,50% 100%)}
-/* 两张纸、深蓝封皮、活页圈与夹子 */
-.places{position:absolute;width:54%;left:23%;top:14.82cqw;transform:rotate(-1deg);z-index:3}
-.atlasBorder{width:100%;position:relative;padding:2.7% 2.9% 3.1%;background:linear-gradient(93deg,#273447,#344963 47%,#1d2a39 50%,#486180 53%,#223349);border-radius:1.3cqw .84cqw 1.2cqw 1cqw;box-shadow:inset 1px 1px 0 #ffffff38,0 1px #15191e,0 3px 0 #13181f,0 5px #12171f,3px 9px 8px #180b056b,4px 21px 30px #17090559}
-.atlasBorder:before,.atlasBorder:after,.paperEdges,.paperEdges:after{content:"";position:absolute;inset:2.15% 1.74% 2.95%;border-radius:.7cqw .5cqw .42cqw .48cqw;background:#ede6d4;box-shadow:.5px 1.5px #957f65,1px 3px #f2ebd6,0 4px #735945,1px 6px #e2d5c0;transform:rotate(.55deg)}
-.atlasBorder:after{transform:rotate(-.6deg);inset:2.3% 1.7% 3.4%;background:#ede8dc}
-.paperEdges{transform:none;z-index:1;inset:1.9% 1.98% 3.3%;background:linear-gradient(to right,#ece5cf,#faf4e4 4%,#f5f0e0 43%,#e2d8c1 49.9%,#d7c9b0 50%,#f6efde 56%,#fbf5e6 96%,#ede8d7)}
-.paperEdges:after{inset:0;box-shadow:none;transform:none;opacity:.24;background:var(--noise);mix-blend-mode:multiply}
-.tab{position:absolute;background:#a92c1c;left:7%;bottom:-7%;height:15%;width:3%;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);transform:rotate(5deg)}
-.tab:after{content:"";position:absolute;inset:0 16%;border-inline:1px dashed #e8bd75}
-.atlasBorder .loops{position:absolute;height:87%;top:6%;left:48.3%;width:3.4%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;z-index:4}
-.loops i{position:relative;display:block;width:100%;height:1.12%;border-radius:50%;background:linear-gradient(#261d13,#b9ae96 40%,#665e52 60%,#181714);box-shadow:0 1px 1px #110e0c99,1px 3px 2px #28180250;transform:rotate(-5deg)}
-.loops i:before,.loops i:after{content:"";position:absolute;top:0;left:-1%;width:23%;aspect-ratio:1;background:#191919;border-radius:50%;z-index:-1}
-.loops i:after{left:80%}
-.clip{position:absolute;width:3%;height:12%;border:.18cqw solid #6e6b5c;border-right-color:#3b362c;top:-1.4%;right:8%;transform:rotate(13deg);border-radius:2cqw;z-index:5;pointer-events:none;box-shadow:1px 1px #211d1666,inset 1px 1px #ffffff60}
-.clip:before{content:"";position:absolute;inset:3% 19% 10%;border:.15cqw solid #928774;border-top-color:transparent;border-radius:1cqw}
+@media(max-width:760px){
+ body:not(.detail) #studio{padding-top:0;top:0}
+ body:not(.detail) #studio #library{width:100%;height:152cqw}
+ .places{width:91%;left:4.5%;top:6cqw}
+ #stack{top:89cqw}
+ .pile{display:contents}
+ #stack .tape{position:absolute;width:41.2%;height:8.3cqw;left:calc(3.8% + var(--col)*51.2%);top:calc(var(--row)*8.3cqw);--slide:2.2%}
+ #stack .tape:nth-child(odd){--slide:-2.2%}
+ .tape .wideLid{display:none}
+ .tape .narrowLid{display:inline}
+
+ #atlas{outline-offset:1px}
+ #hint{display:none}
+}
+@media(min-width:761px) and (max-width:980px){
+ .pile{width:21%}
+ .tape{aspect-ratio:7.2}
+ .pile1{left:39%;top:51.8cqw;width:22%}
+}
+
 #atlas{position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;aspect-ratio:1.6;z-index:2;user-select:none;touch-action:pan-y}
 #world,#world>img,#thread,#pins,.crease{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #world{transition:transform .29s ease}
@@ -310,7 +344,6 @@ body:not(.detail) #studio{position:relative;top:max(0px,calc(50svh - min(32.5vw,
 #atlas.enlarged{touch-action:none;cursor:grab}
 #atlas.panning{cursor:grabbing}
 .panning #world{transition:none}
-.crease{background:linear-gradient(90deg,transparent 44%,#4324040d 47%,#41240032 49.5%,#25130159 50%,#4f34172f 50.55%,transparent 55%);mix-blend-mode:multiply}
 #zoom{position:absolute;bottom:2%;right:2%;display:flex;background:#fcf6e7eb;border:1px solid #5f594a;border-radius:2px;color:#302a22}
 #zoom button{display:grid;place-items:center;width:clamp(26px,4.65cqw,37px);height:clamp(26px,4.65cqw,37px);font:22px/1 Arial}
 #zoom button+button{border-left:1px solid #847963}
@@ -392,14 +425,6 @@ body:not(.detail).loaded #compact{position:fixed;bottom:12px;left:50%;transform:
  .home{font-size:12px;margin-left:auto}
  #writerMark{position:static;order:3;width:100%}
  body:not(.detail) #studio .room{margin:0;padding:0;overflow:visible}
- body:not(.detail) #studio #library{width:100%;height:148cqw}
- #stack{margin:0}
- #stack .tape{--a:var(--ma);left:var(--mx);top:var(--my);width:23.2%}
- .pencil{display:none}
- .places{width:88%;left:6%;top:44cqw}
- .loops i{box-shadow:0 1px #211d1899}
- .clip{border-width:1px}
- .clip:before{border-width:1px}
  .detail .room{display:flex;flex-direction:column;gap:0;align-items:center}
  .detail .places{width:97%;margin-top:6px}
  .detail #page{display:block;width:86%;margin-top:26px}
@@ -418,27 +443,11 @@ body:not(.detail).loaded #compact{position:fixed;bottom:12px;left:50%;transform:
 }
 
 
-.print{position:absolute;width:44%;aspect-ratio:.93;right:-12%;top:7%;transform:rotate(14deg);background:#fffaeb;padding:2% 2% 5%;box-shadow:1px 2px 2px #16100e8f;z-index:-1;transition:transform .24s}
-.print span{width:100%;aspect-ratio:1;display:block;position:relative;overflow:hidden}
-.print img{width:100%;position:absolute}
-.tape:nth-child(-n+4) .print,.tape:nth-child(7) .print,.tape:nth-child(14) .print{left:auto;right:-22%}
-.tape:nth-child(n+9):nth-child(-n+12) .print{left:-21%;top:16%;transform:rotate(-14deg)}
-.tape:nth-child(5) .print,.tape:nth-child(8) .print,.tape:nth-child(13) .print{top:25%;left:-17%;transform:rotate(-24deg)}
-.tape:nth-child(2) .print{right:-24%;top:32%}
-.tape:nth-child(14) .print{left:-22%;transform:rotate(28deg)}
-.tape:nth-child(13) .print{left:auto;right:-19%}
-.tape:is(:hover,:focus-visible) .print{transform:rotate(0) translateX(46%)}
-.tape:is(:nth-child(5),:nth-child(8),:nth-child(14),:nth-child(n+9):nth-child(-n+12)):is(:hover,:focus-visible) .print{transform:rotate(0) translateX(-46%)}
 @media(max-width:760px){
  body.detail .top{display:flex;width:93%;padding:16px 0 12px;margin:auto}
  body.detail .room{display:flex;flex-direction:column;align-items:center}
  body.detail #page{width:84%}
  body:not(.detail) #studio{top:0}
- #stack .tape{width:21.4%}
- #stack .tape .print{left:30%;top:-15%;right:auto;transform:rotate(calc(-1 * var(--ma)))}
- #stack .tape:nth-child(n+8) .print{top:54%}
- #stack .tape:nth-child(-n+7){margin-top:1.5cqw}
- #stack .tape:nth-child(n+8){margin-top:-2cqw}
  .detail #player{margin-top:0}
 }
 
@@ -453,7 +462,6 @@ body:not(.detail).loaded #compact{position:fixed;bottom:12px;left:50%;transform:
 .detail #player{margin-top:3.25cqw}
 @media(max-width:760px){
  body.detail #page{align-self:center}
- body:not(.detail) #studio{padding-top:clamp(0px,calc((100svh - min(148vw,814px) - 70px)*.32),70px)}
  .detail #player{margin-top:0}
  .detail #page nav{margin-bottom:12px}
  #thread .cord{stroke-width:5}
@@ -469,4 +477,19 @@ body:not(.detail).loaded #compact{position:fixed;bottom:12px;left:50%;transform:
 }
 @media(min-width:761px) and (max-width:960px){
  .detail #page nav #readNote{display:none}
+}
+
+/* 回到地图时轻量播放条与磁带堆分开，所有盒脊均可点按。 */
+@media(min-width:761px){
+ body:not(.detail).loaded #compact{top:1.45svh;bottom:auto;max-width:39vw;width:min(39vw,420px,68svh);gap:8px;padding:4px 10px;background:#161616}
+ #compact #openDeck{gap:8px}
+ #compact .miniClip{height:34px;width:34px}
+ #compact button,#compact .toggle{height:34px;width:34px}
+}
+@media(max-width:760px){
+ body:not(.detail).loaded #studio{padding-bottom:6px}
+ body:not(.detail).loaded #compact{position:relative;left:auto;bottom:auto;transform:none;margin:8px auto 22px;max-width:490px;width:94%}
+ body:not(.detail) #studio #library{height:auto;min-height:152cqw;padding-top:152cqw}
+ body:not(.detail) #library #myDrafts{position:relative;top:auto;left:0;padding:8px 4%}
+ #stack{top:89cqw}
 }
