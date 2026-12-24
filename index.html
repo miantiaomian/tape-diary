@@ -117,6 +117,19 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
  @keyframes ink{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 }
 @media(max-width:679px){#appear.compact.on~#switcher{visibility:visible}}
+
+.returning #edit,.returning #switcher,.returning #pins{display:none!important}
+.returning #stage{pointer-events:none;overflow:hidden}
+.wall.returning #stage{position:fixed;inset:0;display:block;z-index:30;height:100dvh}
+.wall.returning #stage canvas{display:block}
+.returning #desk{pointer-events:none}
+#appear:not(.compact){translate:-100% -50%;text-align:right;scrollbar-width:thin}
+#appear:not(.compact)>div:last-child{padding-bottom:1px}
+.returning #stage{scrollbar-gutter:stable both-edges}
+.returning .tape{transition:none}
+.wall.returning #stage{overflow:hidden;scrollbar-gutter:stable both-edges}
+#stage{overflow-anchor:none}
+@media(min-width:761px){#library{width:min(54svh,565px,57.6vw)}}.wall.returning #stage canvas{transform-origin:50% 50dvh}
 </style>
 <body class="wall"><svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <pattern id="age" patternUnits="userSpaceOnUse" width="160" height="160"><image id="paperGrain" width="160" height="160" opacity=".27"/></pattern>
@@ -149,4 +162,4 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 </main>
 <p id="notice" role="status" hidden></p>
 
-<script src="diary-v5.js"></script></body></html>
+<script src="diary-v6.js"></script></body></html>
