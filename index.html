@@ -149,6 +149,18 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 }
 @media(max-height:690px) and (min-width:680px){#music{padding-bottom:30px}}
 
+
+#switcher[hidden]~#music{visibility:hidden}
+#music{width:max-content;display:grid;grid-template-columns:auto auto;gap:0 16px}
+#listen{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;white-space:nowrap;color:#f4f0e8}
+#listen svg{width:12px;height:12px}
+#listen:hover,#listen:focus-visible{color:#ff8069}
+#music #addMusic{color:#aaa69f;font-size:12px}
+#music #addMusic:hover{color:white}
+#music:has(#queue:not([hidden])){column-gap:2px}
+#music:has(#queue:not([hidden])) #listen{grid-column:1/-1;justify-self:center}
+#music #queue:not([hidden])+#addMusic{font-size:17px}
+@media(max-width:360px),(min-width:680px) and (max-width:770px){#music{column-gap:8px}#listen{font-size:12px}}
 </style>
 <body class="wall"><svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
 <pattern id="age" patternUnits="userSpaceOnUse" width="160" height="160"><image id="paperGrain" width="160" height="160" opacity=".27"/></pattern>
@@ -178,6 +190,7 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 <div id="pins" hidden></div><aside id="appear" aria-live="polite" aria-hidden="true"></aside>
 <div id="switcher" hidden><button id="prev" aria-label="上一盒">←</button><span id="count"></span><button id="next" aria-label="下一盒">→</button></div>
 <div id="music" hidden>
+<a id="listen" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 2L16 9 4 16Z"/></svg><span></span><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M4 14L14 4M4 4H14V14" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
 <audio id="localSong" preload="none"></audio>
 <div id="queue" hidden><button id="prevSong" aria-label="上一首"><svg viewBox="0 0 18 18"><path d="M3 3h2v12H3zM15 3L5 9l10 6Z"/></svg></button><button id="playSong" aria-label="播放"></button><button id="nextSong" aria-label="下一首"><svg viewBox="0 0 18 18"><path d="M13 3h2v12h-2zM3 3l10 6-10 6Z"/></svg></button><span id="trackName"></span></div>
 <button id="addMusic">＋ 添加本机歌曲</button><input id="chooseMusic" hidden type="file" multiple accept="audio/*,.flac,.m4a,.mp3,.wav,.ogg,.aac">
@@ -187,4 +200,4 @@ h2{margin:0 0 4px;font-size:17px;line-height:1.2;overflow-wrap:anywhere}
 <p id="notice" role="status" hidden></p>
 <button id="foley" aria-label="磁带音效" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path class="silent" d="M16 9l6 6m0-6-6 6"/></svg></button>
 
-<script src="diary-v7.js"></script></body></html>
+<script src="diary-v8.js"></script></body></html>
